@@ -2,7 +2,6 @@ import '../models/oferta.dart';
 import '../repositories/oferta_repository.dart';
 
 class OfertaController {
-
   final repository = OfertaRepository();
 
   Future<void> salvar({
@@ -11,7 +10,6 @@ class OfertaController {
     required double preco,
     required int supermercadoId,
   }) async {
-
     final oferta = Oferta(
       titulo: titulo,
       descricao: descricao,
@@ -23,37 +21,24 @@ class OfertaController {
   }
 
   Future<List<Oferta>> listar(int supermercadoId) async {
-
     return await repository.buscarPorSupermercado(supermercadoId);
   }
-}
 
-Future<void> atualizar({
+  Future<void> atualizar({
+    required int id,
+    required String titulo,
+    required String descricao,
+    required double preco,
+    required int supermercadoId,
+  }) async {
+    final oferta = Oferta(
+      id: id,
+      titulo: titulo,
+      descricao: descricao,
+      preco: preco,
+      supermercadoId: supermercadoId,
+    );
 
-  required int id,
-
-  required String titulo,
-
-  required String descricao,
-
-  required double preco,
-
-  required int supermercadoId,
-
-}) async {
-
-  final oferta = Oferta(
-
-    id: id,
-
-    titulo: titulo,
-
-    descricao: descricao,
-
-    preco: preco,
-
-    supermercadoId: supermercadoId,
-  );
-
-  await repository.atualizar(oferta);
+    await repository.atualizar(oferta);
+  }
 }
